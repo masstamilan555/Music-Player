@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+    <link href="style.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/c1fe5443cd.js" crossorigin="anonymous"></script>
+    <link
+    rel="icon"
+    href="logo.png"
+    type="image/x-icon"
+    />
+  </head>
+  <body>
+    <div class="container">
+        <div class="musicplayer">
+            <nav>
+                <div class="circle">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+                <div class="circle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+            <img src="Boy Hand Chakra Wallpapers _ hdqwalls_com.jpeg" class="songimg">
+            <h1>weather sped up</h1>
+            <p>made with masstamilan.mp3</p>
+            <audio id="song">
+                <source src="Sweater Weather (Sped Up).mp3" type="audio/mpeg">
+            </audio>
+                <input type="range" value="0" id="progress">
+            <div class="controls">
+                <div><i class="fa-solid fa-backward"></i></div>
+                <div onclick="playpause()"><i class="fa-solid fa-play" id="ctrlicon"></i></div>
+                <div><i class="fa-solid fa-forward"></i></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var progress=document.querySelector("#progress")
+        var song=document.querySelector("#song")
+        var ctrlicon=document.querySelector("#ctrlicon")
+        song.onloadedmetadata=function(){
+            progress.max=song.duration
+            progress.value=song.currenTtime
+        }
+        function playpause(){
+            if(ctrlicon.classList.contains("fa-pause")){
+                song.pause()
+                ctrlicon.classList.remove("fa-pause")
+                ctrlicon.classList.add("fa-play")
+            }
+            else{
+                song.play()
+                ctrlicon.classList.add("fa-pause")
+                ctrlicon.classList.remove("fa-play")
+            }
+        }
+        if(song.play){
+            setInterval(()=>{
+                progress.value=song.currentTime
+            },500)
+        }
+        progress.onchange=function(){
+            song.play();
+            song.currentTime=progress.value
+            ctrlicon.classList.add("fa-pause")
+                ctrlicon.classList.remove("fa-play")
+        }
+    </script>
+  </body>
+</html>
